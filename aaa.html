@@ -124,6 +124,81 @@
           opacity: 0;
         }
       }
+      .next-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(255, 240, 245, 0.42);
+        backdrop-filter: blur(10px);
+      }
+      .next-overlay.active {
+        display: flex;
+      }
+      .next-alert {
+        width: min(88vw, 360px);
+        padding: 24px 20px;
+        text-align: center;
+        color: #5e5e5e;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(196, 155, 155, 0.45);
+        border-radius: 18px;
+        box-shadow: 0 18px 45px rgba(196, 155, 155, 0.28);
+      }
+      .next-alert h2 {
+        margin-bottom: 10px;
+        font-size: 1.35rem;
+      }
+      .next-alert p {
+        line-height: 1.6;
+      }
+      .next-alert .button {
+        margin-top: 18px;
+      }
+      .next-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .next-actions .button {
+        margin-top: 18px;
+      }
+      .button.secondary {
+        background-color: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(196, 155, 155, 0.45);
+      }
+      .floating-next {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 9999;
+        display: none;
+        width: 58px;
+        height: 58px;
+        border: 1px solid rgba(196, 155, 155, 0.42);
+        border-radius: 50%;
+        color: #5e5e5e;
+        background: rgba(240, 218, 218, 0.88);
+        box-shadow: 0 12px 28px rgba(196, 155, 155, 0.34);
+        cursor: pointer;
+        font-size: 1.35rem;
+        backdrop-filter: blur(8px);
+      }
+      .floating-next.active {
+        display: block;
+      }
+      .next-alert .button:focus-visible {
+        outline: 3px solid rgba(196, 155, 155, 0.8);
+        outline-offset: 3px;
+      }
+      .floating-next:focus-visible {
+        outline: 3px solid rgba(196, 155, 155, 0.8);
+        outline-offset: 4px;
+      }
       @media (max-width: 600px) {
         body {
           background-attachment: scroll;
@@ -226,6 +301,20 @@
       <div class="letter" id="letterText"></div>
     </div>
 
+    <div class="next-overlay" id="nextOverlay" role="dialog" aria-modal="true" aria-labelledby="nextTitle">
+      <div class="next-alert">
+        <h2 id="nextTitle">ada satu lagi buat kamuuu</h2>
+        <p>kalau sudah siap, buka galeri kecil ini ya.</p>
+        <div class="next-actions">
+          <button class="button" id="openSliderButton" type="button">next ke slider</button>
+          <button class="button secondary" id="cancelSliderButton" type="button">cancel</button>
+        </div>
+      </div>
+    </div>
+    <button class="floating-next" id="floatingNextButton" type="button" aria-label="Buka pilihan slider">
+      &gt;
+    </button>
+
     <audio id="bg-music" src="stevan.mp3" autoplay loop muted></audio>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
@@ -295,12 +384,14 @@ Sekali lagi SELAMAT ULANG TAHUN "SERLY NOVIANTI" 🤍🤍🤍
           music.play().catch((e) => console.log("Autoplay blocked:", e));
 
           confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
-          typeText(fullLetter, document.getElementById("letterText"), 75);
+          typeText(fullLetter, document.getElementById("letterText"), 15, () => {
+            setTimeout(showNextOverlay, 3000);
+          });
           startFallingSymbols();
         }
       }
 
-      function typeText(text, element, speed) {
+      function typeText(text, element, speed, onComplete) {
         element.innerHTML = "";
         let i = 0;
         function type() {
@@ -309,10 +400,31 @@ Sekali lagi SELAMAT ULANG TAHUN "SERLY NOVIANTI" 🤍🤍🤍
             element.scrollTop = element.scrollHeight;
             i++;
             setTimeout(type, speed);
+          } else if (typeof onComplete === "function") {
+            onComplete();
           }
         }
         type();
       }
+
+      function showNextOverlay() {
+        const overlay = document.getElementById("nextOverlay");
+        const button = document.getElementById("openSliderButton");
+        document.getElementById("floatingNextButton").classList.remove("active");
+        overlay.classList.add("active");
+        button.focus();
+      }
+
+      document.getElementById("openSliderButton").addEventListener("click", () => {
+        window.location.href = "slider.html";
+      });
+
+      document.getElementById("cancelSliderButton").addEventListener("click", () => {
+        document.getElementById("nextOverlay").classList.remove("active");
+        document.getElementById("floatingNextButton").classList.add("active");
+      });
+
+      document.getElementById("floatingNextButton").addEventListener("click", showNextOverlay);
 
       function startFallingSymbols() {
         const symbols = ["💗", "✨"]; // campuran love dan shine

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri Serly</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="gallery" aria-label="Galeri foto">
+      <div class="slider" id="sliderTrack" aria-hidden="true"></div>
+    </main>
+
+    <button class="start-overlay" id="startOverlay" type="button">
+      Ketuk untuk mulai
+    </button>
+
+    <div class="choice-overlay" id="choiceOverlay" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+      <div class="choice-card">
+        <h1 id="choiceTitle">mau lanjut?</h1>
+        <p>galerinya sudah balik lagi ke foto pertama.</p>
+        <div class="choice-actions">
+          <button id="continueButton" type="button">lanjut nonton</button>
+          <button id="finishButton" type="button">selesai</button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="galleryAudio" src="afgan.mp3" preload="auto" playsinline></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
