@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="https://i.ibb.co.com/hXZsYxZ/heart.png" />
+    <title>happy birthday elyyy🩷</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        min-height: 100%;
+      }
+      body {
+        background-image: url("background.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: #444;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        min-height: 100vh;
+      }
+      .page {
+        background-color: rgba(255, 255, 255, 0.4);
+        height: 100vh;
+        width: 100vw;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1s ease;
+      }
+      .page.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      h1,
+      h2 {
+        color: #4d4d4d;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .highlight {
+        color: #5e5e5e;
+        font-weight: bold;
+      }
+      .button {
+        background-color: #f0dada;
+        color: #5e5e5e;
+        border: none;
+        border-radius: 25px;
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        margin-top: 30px;
+        transition: background 0.3s;
+      }
+      .button:hover {
+        background-color: #e5c7c7;
+      }
+      img {
+        max-width: 70vw;
+        max-height: 50vh;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        /* box-shadow: 0 4px 12px rgba(0,0,0,0.1); hapus ini */
+      }
+
+      .letter {
+        white-space: pre-line;
+        font-size: 1.1rem;
+        max-width: 600px;
+        text-align: left;
+        border-left: 3px solid #c49b9b;
+        padding-left: 15px;
+        min-height: 200px;
+        color: #4e4e4e;
+        max-height: 300px;
+        overflow-y: auto;
+        background-color: rgba(255, 255, 255, 0.5);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+      }
+      .falling {
+        position: fixed;
+        top: -30px;
+        font-size: 24px;
+        animation: fall linear infinite;
+        pointer-events: none;
+        z-index: 9999;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(120vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          background-attachment: scroll;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        h2 {
+          font-size: 1.5rem;
+        }
+        .button {
+          padding: 10px 20px;
+          font-size: 1rem;
+        }
+        .letter {
+          font-size: 1rem;
+          max-height: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <img src="dua.jpeg" alt="Cute Icon" />
+      <h1>haiii serly! 🩷</h1>
+      <button class="button" onclick="goToPage('page2')">tap disinii ‹𝟹</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <img src="tiga.jpeg" alt="Envelope" />
+      <p>apakah kamu siap untuk membuka iniii??</p>
+      <div class="buttons">
+        <button class="button" onclick="goToPage('page3')">tentuu</button>
+        <button class="button" onclick="goToPage('pageNo')">
+          mmm no sowwy
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE NO -->
+    <div class="page" id="pageNo">
+      <img src="no.gif" alt="Oops No" />
+      <p>ihhh, iseng mulu, tap SURE ellyy sekarang juga 😡💗</p>
+      <div class="buttons">
+        <button class="button" onclick="goToPage('page2')">back</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+      <img src="empat.jpeg" alt="Love Note" />
+      <p>
+        yeayy terimakasih sudah menjawab SURE!!! last one i made something for u
+        elyyy, read it slowly yaaa ..
+      </p>
+      <button class="button" onclick="goToPage('page4')">okee elyyy</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+      <img src="lima.jpeg" alt="Just Us" />
+      <h1>happy birthday Serly novianti!</h1>
+      <p>
+        selamat terlahir kembali, elyyy… semoga setiap detik hidupmu di tahun
+        baru ini penuh tawa, energi positif, dan mimpi yang makin
+        nyata ya elyyy! <3
+      </p>
+      <button class="button" onclick="goToPage('page5')">
+        aku nulis sesuatu yang spesial bgt buat kamuuu 💌
+      </button>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div
+      class="page"
+      id="page5"
+      style="font-family: &quot;Montserrat&quot;, sans-serif"
+    >
+      <div style="text-align: center; margin-top: 15px">
+        <img
+          src="enam.jpeg"
+          alt="foto"
+          style="
+            width: 80%;
+            max-width: 280px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+          "
+        />
+      </div>
+      <h2 style="text-align: center">a wish for u on ur birthday 🥹🫶🏻</h2>
+      <div class="letter" id="letterText"></div>
+    </div>
+
+    <audio id="bg-music" src="stevan.mp3" autoplay loop muted></audio>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+      const fullLetter = `Selamat ulang tahun  SERLY NOVIANTI🎂🤍  
+Maaf ya cuma bisa ngucapin lewat chat. Tapi aku beneran inget hari ini spesial buat Ely 🤍
+Harusnya di waktu yang spesial ini aku ada di samping Ely. Aku yang pertama ngucapin, yang pertama ngasih kado, yang pertama nemenin Ely tiup lilin. Tapi maaf aku gabisa datang ya karna sesuatu hal dan takut ngerusak hari spesial Ely...🙂
+
+Eh kita udah hampir sebulan gak kontekan ya.  
+Boleh aku nanya jujur?  
+Ely bahagia gak hampir sebulan ini tanpa aku?  
+Aku nanya karena aku bener-bener pengen tau.  
+Dan jujur... aku kangen loh ☺️
+Dulu aku tuh yang paling semangat ngingetin Ely makan, paling begadang nungguin kabar Ely, paling riweuh kalau mau ketemu, selalu ingin tau keadaan Ely, paling setia walau kadang Ely nyebelin, gede ambek, bawel 🫰🏻😅
+Tapi sekarang aku lebih memilih diam. bukan karena gak sayang atau perasaan aku hilang.  
+Aku diam karena takut. Takut salah, takut nyakitin.  
+Tapi diam bukan berarti aku lupa. Ely masih sering aku pikirin, selalu aku perhatiin.☺️
+Tapi aku ngerti dari sikap Ely sekarang.  
+Kayaknya kita emang gabisa sama-sama lagi.  
+Sakit 🥹. tapi aku coba ikhlas.  
+Cuma tolong jangan anggap aku musuh ya, jadikanlah aku teman terbaikmu ya karna buat aku Ely tetap orang yang paling berkesan dan penting dalam hidupku. 
+Dan semoga di umur baru ini Ely nemu cowok yang bisa ngehargain dan sayang Ely, Eel, Umi, Bapak, yang bisa berjuang buat Ely gak setengah setengah. 
+Yang gak bikin Ely ngerasa sendirian.
+Kalau nanti Ely ngerasa capek dan nengok ke belakang, Ely akan inget, dulu ada aku. Cowok yang gak pernah bisa marah ke Ely, selalu membanggakan Ely di depan keluarga aku dan sayang sama Ely tiap hari, walau mungkin aku juga suka nyebelin, bikin Ely marah. Maaf ya ly. ☺️
+
+Jangan berpikir bahwa aku udah gak peduli sama Ely ya. 😒
+sekarang juga masih milih Ely, masih bangga sama Ely, masih khawatir sama Ely, masih keinget terus ke Ely. Cuma ya itu tadi aku takut salah dan mengganggu apalagi menyakiti Ely.🙂
+Maafin aku ya kalau mungkin perilaku, perkataan aku selama kenal sama Ely pernah nyakitin, Demi Allah aku gak pernah sedikitpun ada niat untuk nyakitin Ely..🥲🥲
+
+Ely, bila nanti beneran gaada cowok yang ngehargain Ely, coba lihat aku. Aku masih sayang sama Ely dan masih merjuangin Ely sampai saat ini, entah itu akan kembali bersama atau enggak.
+Jujur aku mau kita bersama bahagia.
+Itu keinginan paling jujur dari aku.
+Dan aku belum pernah seumur umur kenal sama cewek punya perasaan hati tulus seperti ini ly. Dan aku baru ngerasain ini ke Ely.
+Tapi aku juga belajar. Kalau bahagia Ely bukan sama aku, aku rela melepaskan Ely. Asal Ely bahagia. Itu cukup buat aku..🙂
+
+Dan di umur baru ini aku berharap ya.  
+Semoga semua mimpi Ely pelan pelan jadi nyata. Semoga capek Ely diganti sama hal hal baik. Semoga tawa Ely selalu lebih banyak dari sedihnya. Aku gamau lagi lihat Ely nangis. Dan Semoga Ely selalu dikelilingi orang yang tulus.  
+
+Dan satu lagi...
+Di hari spesialmu ini, izinin aku bilang makasih. Makasih udah mau kenal sama aku. Makasih udah mau jadi teman aku yang sepi dan hampa ini. Makasih udah pernah jadi alasan aku senyum.  Makasih udah pernah bikin hari hariku lebih berwarna. Makasih udah pernah bikin aku semangat. Dan makasih udah bikin aku nyaman, senyaman nyaman nyq.🤍🤍
+Jujur aku sekarang gak terlalu semangat loh semenjak jauh dari Ely. Belum pernah lagi nemu sosok seperti Ely. Tapi kan hidup harus terus berjalan ya, gpp🙂. Semoga kedepannya aku bisa lebih semangat walaupun gak sama Ely lagi 🥲. Tapi jujur aku maunya sama Ely lagi buat hubungan yang baik,jujur dan selalu menghargai satu sama lain. Tapi gpp kan kita masih bisa berteman dan masih bisa ketemu ya.🥹 
+
+Aku titip ly ya...
+Aku cuma pengen Ely tau, aku gak pernah ada niat nyakitin atau jahat dari awal juga. Aku beneran Cinta, Sayang, Nyaah ka Ely teh.
+Tapi kalau kita gabisa bareng lagi gapapa.  
+Tapi Ely harus bener bener dapat cowok yang tulus dan sayang ke Ely. Dan yang paling penting buat aku cowoknya bisa bimbing Ely, bahagiain Ely lahir batin...
+
+Bahagia selalu ya. Bahagia beneran bukan bahagia yang di paksa. Jaga diri baik baik ya. See you Elyyy.. 🤍
+
+Ngomong ngomong ini aku nulis hampir sebulan loh ly beneran dari pikiran dan hati paling tulus dari aku buat Serly novianti. 🙂
+Maaf kalau salah ketik atau gak nyambung ya semoga Ely paham dengan apa yang aku tulis ini... 🙂
+
+Nanti kadonya nyusul ya Ely.. udah aku siapin ko. Maaf kalau kadonya sederhana dan gak seberapa.  
+Tapi kado ini tulus dari hati aku buat Serly.  
+Semoga Ely suka dan nerima ya.🙂
+Sekali lagi SELAMAT ULANG TAHUN "SERLY NOVIANTI" 🤍🤍🤍
+`;
+
+      function goToPage(pageId) {
+        const pages = document.querySelectorAll(".page");
+        pages.forEach((p) => p.classList.remove("active"));
+        const next = document.getElementById(pageId);
+        next.classList.add("active");
+
+        if (pageId === "page5") {
+          const music = document.getElementById("bg-music");
+          music.muted = false;
+          music.play().catch((e) => console.log("Autoplay blocked:", e));
+
+          confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+          typeText(fullLetter, document.getElementById("letterText"), 75);
+          startFallingSymbols();
+        }
+      }
+
+      function typeText(text, element, speed) {
+        element.innerHTML = "";
+        let i = 0;
+        function type() {
+          if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            element.scrollTop = element.scrollHeight;
+            i++;
+            setTimeout(type, speed);
+          }
+        }
+        type();
+      }
+
+      function startFallingSymbols() {
+        const symbols = ["💗", "✨"]; // campuran love dan shine
+        setInterval(() => {
+          const el = document.createElement("div");
+          el.classList.add("falling");
+          el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = "24px";
+          el.style.animation = `fall ${3 + Math.random() * 2}s linear forwards`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 6000);
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
